@@ -5,7 +5,7 @@ import numpy as np
 import pickle
 
 # Set your OpenAI API key
-openai.api_key = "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"
+openai.api_key = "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"
 
 
 def pdf_to_vectors(pdf_path):
@@ -57,7 +57,7 @@ def pdf_to_vectors(pdf_path):
         embeddings.append(response['data'][0]['embedding'])
 
     # Create FAISS index // file systems
-    print(" Creating FAISS index...")
+    print("Creating FAISS index...")
     embeddings = np.array(embeddings)
     index = faiss.IndexFlatIP(1536)  # OpenAI embeddings are 1536 dimensions
     index.add(embeddings.astype('float32'))
@@ -65,6 +65,12 @@ def pdf_to_vectors(pdf_path):
     # Save to files
     print("Saving to files...")
     faiss.write_index(index, "vectors.index")
+    with open("chunks.pkl", "wb") as f:
+        pickle.dump({
+            'chunks': chunks,
+            'metadata': chunk_metadata,
+            'total_pages': total_pages
+        }, f)
 
     print("Vector database created successfully!")
     print(f"Files saved: vectors.index, chunks.pkl")
@@ -77,7 +83,8 @@ def pdf_to_vectors(pdf_path):
 # Usage
 if __name__ == "__main__":
     # Convert PDF to vectors (run this once)
-    pdf_file = "genai-principles.pdf"  # Change to your PDF file
+    pdf_file = "genai-principles.pdf"  # Change to your PDF file 
+    # pdf_file = "random_topic.pdf"
     embeddings, chunks = pdf_to_vectors(pdf_file)
 
     print("\n Setup complete! Now you can run 'ask_questions.py' to chat with your PDF!")
