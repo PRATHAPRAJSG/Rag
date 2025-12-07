@@ -5,7 +5,7 @@ import numpy as np
 import pickle
 
 # Set your OpenAI API key
-openai.api_key = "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"
+openai.api_key = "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"
 
 
 def pdf_to_vectors(pdf_path):
