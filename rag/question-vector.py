@@ -5,7 +5,7 @@ import pickle
 import os
 
 # Set your OpenAI API key
-openai.api_key = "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"
+openai.api_key = ""
 
 
 def ask_question(question):
